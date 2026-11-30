@@ -14,8 +14,10 @@ The guidebook's language button (globe icon, top right and in the sticky menu ba
 Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#microwave`, `#induction`, `#tv`, `#power` (220V / plug type), `#amenities` (what’s in the house), `#trouble` (if something’s not working). Safety info (fire extinguisher, carbon monoxide alarm, breaker, first aid) is under emergency numbers at `#safety`. Frequently asked questions (11 short answers that jump to the right spot) are at `#faq`, right above the menu.
 
 ## First-time guest features
-- "처음 오셨다면 이 순서로" steps under the hero: door, Wi-Fi, heating, trash & rules, and the check-out checklist.
-- "지금 필동은" card: Seoul time plus what matters right now (quiet hours, trash days, check-out/check-in, Monday/Sunday closures).
+- "처음 오셨다면 이 순서로" steps (`#first`, top of Check-in & check-out): door, Wi-Fi, heating, trash & rules, and the check-out checklist. The welcome card has a "도착하셨나요?" shortcut that jumps there.
+- "지금 필동은" card (`#now`), right under the welcome card: Seoul time plus what matters right now (quiet hours, trash days, check-out/check-in, Monday/Sunday closures).
+- The top-left "보는 법 / Tips" button opens short tips on using the guide.
+- Tapping a diagram opens it full screen; on phones it opens at screen height so you can slide it sideways (wide maps start centered).
 - Appliance grid at the top of the house manual; app download buttons open the App Store on iPhone and Google Play on Android.
 - KakaoTalk/LINE in-app browsers get an "Open in browser" button.
 
