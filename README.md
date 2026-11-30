@@ -68,6 +68,12 @@ The guidebook is built so a new language is mostly translation work (Chinese was
 4. Script: add a row to the `LANG` table (tab title, "switched" message, screen-reader text), and the strings in the "지금 필동" card, copy-failed and in-app messages.
 5. Language list (`#langmenu`) and the language button labels: one more row / span each.
 
+## Icons, spacing and colors (code tidy-up, 2026.11.30)
+- Icons used many times (map pin, copy, arrows, phone, chat, search, external link, check) are written once in the hidden icon set right after `<body>` (`<g id="i1">` …) and reused with `<svg …><use href="#i1"/></svg>`. Color and stroke still come from the outer `<svg>`. A new icon can simply be drawn inline.
+- Spacing that used to be `style="margin-top:…"` is now a small class: `mt6 mt8 mt10 mt12 mt14 mt16 mb8 mb12` (plus `ink`, `smt70`). They win over other rules the same way the old inline style did.
+- Colors that were typed directly in the CSS are now tokens on `:root`: `--on-photo`, `--on-photo-eb`, `--fig-bg`, `--fig-btn`, `--warn-ink`, `--dot-ok`, `--dot-no` (dark mode values sit in the dark `:root` block).
+- Very narrow screens (under 300px, e.g. a phone zoomed in a lot): long no-wrap phrases may wrap, buttons get smaller side padding, and the pick-up price table scrolls sideways inside itself, so the page never scrolls sideways.
+
 ## Last-updated date
 The guidebook footer shows `최종 업데이트 / Last updated YYYY.MM.DD` (`<p id="updated">`, near the end of `index.html`).
 Update the `<time datetime>` and its text with **every** change to the guidebook, however small.

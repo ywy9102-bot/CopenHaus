@@ -184,7 +184,9 @@ def main():
             # 나중에 선언한 쪽이 먼저 쓰여요: 작은 공통 파일이 맡는 한글은 큰 파일을 내려받지 않아요
             faces.append(face(fam, w, name + '-ko.woff2', hr))
             non_hangul = 'U+0-10FF,U+1200-312F,U+3190-A95F,U+A980-ABFF,U+D7A4-D7AF,U+D800-10FFFF'
-            faces.append(face(fam, w, name + '.woff2', non_hangul + ',' + ranges(ord(c) for c in hangul_everywhere)))
+            # 다른 언어 화면에 보이는 한글이 하나도 없으면 범위 목록이 비어요: 끝에 쉼표만 붙으면 브라우저가 이 범위를 통째로 무시해요
+            extra = ranges(ord(c) for c in hangul_everywhere)
+            faces.append(face(fam, w, name + '.woff2', non_hangul + (',' + extra if extra else '')))
         else:
             make(path, base | src_text['shared'] | src_text[lang], name + '.woff2')
             faces.append(face(fam, w, name + '.woff2'))
