@@ -60,3 +60,7 @@ The guidebook is built so a new language is mostly translation work (Chinese was
 3. Text: next to every `class="ja"` element add a `class="xx"` one; next to every `data-label-ja` / `data-toast-ja` / `data-alt-ja` add `data-label-xx` etc. Anything missing falls back to English.
 4. Script: add a row to the `LANG` table (tab title, "switched" message, screen-reader text), and the strings in the "지금 필동" card, copy-failed and in-app messages.
 5. Language list (`#langmenu`) and the language button labels: one more row / span each.
+
+## Last-updated date
+The guidebook footer shows `최종 업데이트 / Last updated YYYY.MM.DD` (`<p id="updated">`, near the end of `index.html`).
+Update the `<time datetime>` and its text with **every** change to the guidebook, however small.
