@@ -51,28 +51,42 @@ class LangText(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.stack = []          # (tag, lang or None)
+        self.stack = []          # (tag, lang or None, serif)
         self.text = {k: set() for k in LANGS + ('shared',)}
+        # 명조(제목) 글꼴로 보이는 글자만 따로 모아요: h1·h2, .scene .sh, .call b, .host p.w, .clock
+        self.serif = {k: set() for k in LANGS + ('shared',)}
+        self.cls_stack = []      # (tag, lang, serif, classes)
 
     def cur(self):
-        for _, l in reversed(self.stack):
+        for _, l, _s in reversed(self.stack):
             if l:
                 return l
         return 'shared'
+
+    def in_serif(self):
+        return any(s for _, _, s in self.stack)
+
+    def has_cls(self, c):
+        return any(c in t[3] for t in self.cls_stack)
 
     def handle_starttag(self, tag, attrs):
         cls = ''
         for k, v in attrs:
             if k == 'class' and v:
                 cls = v
-        lang = next((t for t in cls.split() if t in LANGS), None)
+        cl = cls.split()
+        lang = next((t for t in cl if t in LANGS), None)
         for k, v in attrs:
             if not v:
                 continue
             m = re.match(r'data-[a-z]+-(ko|en|ja|zh-hans|zh-hant)$', k)
             self.text[m.group(1) if m else (lang or self.cur())].update(v)
+        anc = {c for _, _, _, cs in self.cls_stack for c in cs}
+        serif = (tag in ('h1', 'h2') or 'sh' in cl or 'clock' in cl
+                 or (tag == 'p' and 'w' in cl and 'host' in anc) or (tag == 'b' and 'call' in anc))
         if tag not in VOID:
-            self.stack.append((tag, lang))
+            self.stack.append((tag, lang, serif))
+            self.cls_stack.append((tag, lang, serif, set(cl)))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -83,10 +97,13 @@ class LangText(HTMLParser):
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
+                del self.cls_stack[i:]
                 break
 
     def handle_data(self, data):
         self.text[self.cur()].update(data)
+        if self.in_serif():
+            self.serif[self.cur()].update(data)
 
 
 def fetch_sources():
@@ -108,6 +125,9 @@ def collect():
     p = LangText()
     for page in PAGES:
         p.feed(open(os.path.join(ROOT, page), encoding='utf-8').read())
+    # 스크립트가 넣는 명조 글자: '지금 필동은' 시계의 오전/오후
+    p.serif['ko'].update('오전오후')
+    collect.serif = p.serif
     base = set(chr(c) for c in range(0x20, 0x7F))            # 영문·숫자·기호 전부
     base |= set(chr(c) for c in range(0xA0, 0x100))          # 라틴 기본 확장(é 등)
     base |= set('‐‑–—‘’“”•·…※→←↑↓₩€¥℃°×÷')
@@ -144,14 +164,18 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     text, base = collect()
     shared = text['shared']
-    # 한국어 화면 밖(영어·일본어·중국어·공통)에서도 보이는 한글
-    hangul_everywhere = {c for k in ('en', 'ja', 'zh-hans', 'zh-hant', 'shared') for c in text[k] if is_hangul(c)}
+    # 한국어 화면 밖(영어·일본어·중국어·공통)에서도 보이는 한글은 글꼴마다 따로 계산해요(아래)
     faces = []
+    serif = collect.serif
     for fam, w, name, path in fetch_sources():
         lang = SCRIPT_LANG[name.split('-')[0][-2:]]
+        # 명조 글꼴은 제목에만 써요: 제목에 나오는 글자만 남겨 크게 줄여요(2026.11.30~)
+        is_serif = 'Serif' in name
+        src_text = serif if is_serif else text
         if lang == 'ko':
             # 한국어 글꼴은 한국어·영어 화면의 본문 글꼴이에요
-            want = base | shared | text['ko'] | text['en']
+            want = base | src_text['shared'] | src_text['ko'] | src_text['en']
+            hangul_everywhere = {c for k in ('en', 'ja', 'zh-hans', 'zh-hant', 'shared') for c in src_text[k] if is_hangul(c)}
             main_set = {c for c in want if not is_hangul(c)} | hangul_everywhere
             ko_only = {c for c in want if is_hangul(c)} - hangul_everywhere
             make(path, main_set, name + '.woff2')
@@ -162,7 +186,7 @@ def main():
             non_hangul = 'U+0-10FF,U+1200-312F,U+3190-A95F,U+A980-ABFF,U+D7A4-D7AF,U+D800-10FFFF'
             faces.append(face(fam, w, name + '.woff2', non_hangul + ',' + ranges(ord(c) for c in hangul_everywhere)))
         else:
-            make(path, base | shared | text[lang], name + '.woff2')
+            make(path, base | src_text['shared'] | src_text[lang], name + '.woff2')
             faces.append(face(fam, w, name + '.woff2'))
     # 두 페이지의 @font-face 줄 바꾸기
     for page in PAGES:
