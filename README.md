@@ -48,7 +48,7 @@ The guidebook blocks easy copying: text can't be selected, and the right-click /
 
 ## Fonts (self-hosted)
 Fonts live in `fonts/` (Noto Sans/Serif KR·JP·SC·TC, OFL license) so the page opens right away even where Google Fonts is blocked
-(e.g. China roaming). Each file keeps only the characters used on the two pages. After adding text with **new characters**, run
+(e.g. China roaming). Each file keeps only the characters its language needs: the Japanese/Chinese fonts hold that language's text plus text shown in every language (address, language menu). The Korean fonts are split in two with `unicode-range`: `NotoSansKR-400.woff2` (Latin + Hangul shown in every language) and `NotoSansKR-400-ko.woff2` (Hangul used only on the Korean page), so English/Japanese/Chinese visitors skip the second file. The script also rewrites the `@font-face` lines in both pages, so don't edit those by hand. After adding text with **new characters**, run
 `pip install fonttools brotli && python3 tools/build_fonts.py` and commit `fonts/`. If you forget, nothing breaks: only the new characters show in the phone's default font.
 
 ## Before sharing publicly
