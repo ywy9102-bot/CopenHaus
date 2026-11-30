@@ -35,11 +35,15 @@ The guidebook blocks easy copying: text can't be selected, and the right-click /
 | `index.html` | Guidebook page (all CSS/JS inline) |
 | `brochure/index.html` | Arrival brochure page (all CSS/JS inline) |
 | `img/` | Guidebook diagrams and building photos (from the printed 1F guidebook); `img/en/`, `img/ja/`, `img/zh-hans/` and `img/zh-hant/` hold the same diagrams relettered in English, Japanese, Simplified and Traditional Chinese |
-| `hero.jpg` | Hero photo |
+| `hero.jpg` | Hero photo (fallback; phones get `img/hero-480/720/960.avif` or `.webp` through `<picture>`) |
 | `qr.png`, `qr-gf.png`, `qr-2f.png`, `qr-3f.png` | Wi-Fi QR codes per floor (1F, GF, 2F, 3F) |
 | `og.jpg` | Link preview image (KakaoTalk, LINE, etc.) |
 | `favicon.png`, `apple-touch-icon.png` | Browser tab / home-screen icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
+
+## Images (WebP / AVIF)
+The pages load lightweight copies of the images: diagrams in `img/` as lossless WebP (same sharpness as the PNG, about a third of the size), photos as WebP, and the hero photo as AVIF/WebP in three widths (480 · 720 · 960px). The original PNG/JPG files stay in `img/` as the source (the diagram scripts and the PDF use them). Where a WebP wouldn't be at least 10% smaller, the page keeps using the original.
+After replacing an image in `img/` or `hero.jpg`, run `pip install pillow && python3 tools/build_images.py`. It rebuilds the WebP/AVIF files and points both pages at the right file names.
 
 ## Publish on GitHub Pages
 1. Upload all files to the repository root.
@@ -48,7 +52,7 @@ The guidebook blocks easy copying: text can't be selected, and the right-click /
 
 ## Fonts (self-hosted)
 Fonts live in `fonts/` (Noto Sans/Serif KR·JP·SC·TC, OFL license) so the page opens right away even where Google Fonts is blocked
-(e.g. China roaming). Each file keeps only the characters its language needs: the Japanese/Chinese fonts hold that language's text plus text shown in every language (address, language menu). The Korean fonts are split in two with `unicode-range`: `NotoSansKR-400.woff2` (Latin + Hangul shown in every language) and `NotoSansKR-400-ko.woff2` (Hangul used only on the Korean page), so English/Japanese/Chinese visitors skip the second file. The script also rewrites the `@font-face` lines in both pages, so don't edit those by hand. After adding text with **new characters**, run
+(e.g. China roaming). Each file keeps only the characters its language needs: the Japanese/Chinese fonts hold that language's text plus text shown in every language (address, language menu). The Korean fonts are split in two with `unicode-range`: `NotoSansKR-400.woff2` (Latin + Hangul shown in every language) and `NotoSansKR-400-ko.woff2` (Hangul used only on the Korean page), so English/Japanese/Chinese visitors skip the second file. The serif fonts (used only for headings, the "지금 필동은" clock, emergency numbers and the host card title) keep only the characters that appear in those spots, so they're 18–42 KB instead of 130–215 KB. If a new heading shows a character in the phone's default font, re-run the script. The script also rewrites the `@font-face` lines in both pages, so don't edit those by hand. After adding text with **new characters**, run
 `pip install fonttools brotli && python3 tools/build_fonts.py` and commit `fonts/`. If you forget, nothing breaks: only the new characters show in the phone's default font.
 
 ## Before sharing publicly
