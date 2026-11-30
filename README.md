@@ -26,6 +26,9 @@ Wi-Fi and the washer/dryer differ by unit. The welcome card asks "몇 층에 묵
 - Wi-Fi (password `Copen_0077` on every floor; the copy button copies only the password): GF `Copen_Beige` (`qr-gf.png`), 1F `Copen_Green` (`qr.png`), 2F `Copen_Blue` (`qr-2f.png`), 3F `Copen_Pink` (`qr-3f.png`).
 - Washer/dryer: only 1F (Samsung) has a guide. GF, 2F and 3F show "guide coming soon" + contact the host. To add a floor's guide, copy the `data-fl="1"` block next to it, set its `data-fl`, and drop that floor from the `data-fl="gf 2 3"` placeholder.
 
+## Read-only text (copy protection)
+The guidebook blocks easy copying: text can't be selected, and the right-click / long-press menu, copy & cut, and dragging or saving images are turned off (a small `<style>` + `<script>` at the top of `index.html`). Exceptions that keep working: every `data-copy` button (Wi-Fi password, address, Kakao/LINE/WhatsApp IDs), the "couldn't copy" fallback text in `#toast`, phone and map links, and checkboxes/inputs. Screen readers and keyboard Tab are unaffected. This only stops casual copying: developer tools, view-source, screenshots and reader mode still work.
+
 ## Files
 | File | Used for |
 |---|---|
