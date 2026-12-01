@@ -1998,6 +1998,10 @@ html:has(.msheet[open]){overflow:hidden}
     document.getElementById('top').classList.toggle('on',scrollY>innerHeight*.8)}
   // 넓은 화면에서 메뉴가 여러 줄이 되면, 메뉴로 이동했을 때 제목이 가리지 않게 그 높이만큼 띄워요
   function tabsH(){root.style.setProperty('--tabs-h',(tabs.offsetHeight+12)+'px')}tabsH();if(window.ResizeObserver)new ResizeObserver(tabsH).observe(tabs);else addEventListener('resize',tabsH);
+  // Wi-Fi로 바로 갈 때(하단 메뉴바·환영 카드·QR) 바로 위 'Wi-Fi · 생활 안내' 제목까지 함께 보이게, 다른 섹션과 같은 자리에 멈춰요
+  var rulesS=document.getElementById('rules'),wifiB=document.getElementById('wifi');
+  function wifiM(){wifiB.style.scrollMarginTop=Math.round(wifiB.getBoundingClientRect().top-rulesS.getBoundingClientRect().top+parseFloat(getComputedStyle(rulesS).scrollMarginTop))+'px'}
+  wifiM();if(window.ResizeObserver){var wro=new ResizeObserver(wifiM);wro.observe(tabs);wro.observe(document.getElementById('h-rules'))}addEventListener('resize',wifiM);
   var tk=0;addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(function(){tk=0;onScroll()})},{passive:true});onScroll();
   document.getElementById('top').addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     var h1=document.querySelector('h1');h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})});   // 키보드 사용자의 포커스가 사라지지 않게 맨 위 제목으로 옮겨요
