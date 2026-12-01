@@ -21,6 +21,14 @@ Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#micr
 - Appliance grid at the top of the house manual; app download buttons open the App Store on iPhone and Google Play on Android.
 - KakaoTalk/LINE in-app browsers get an "Open in browser" button.
 
+## First-screen hero (2026.12.01)
+The hero photo carries the most-used info, so guests don't have to scroll:
+- Small line above the title: "서울 · 필동 / Pildong · Seoul" (was "Welcome", which repeated the welcome card).
+- Two location chips: "명동 도보 10분" (jumps to `#explore`) and "충무로역 3번 출구" (jumps to `#getting`).
+- Weather chip (`#wx`): Seoul temperature + fine-dust grade from Open-Meteo (free, no key; `api.open-meteo.com` and `air-quality-api.open-meteo.com`). Grade uses the Korean standard (PM10 30/80/150, PM2.5 15/35/75, the worse of the two). Cached 30 minutes per tab (`sessionStorage` `ch-wx`). If either call fails or takes over 6 seconds, the chip stays hidden (no air grade if only the air-quality call fails).
+- Wi-Fi line (`.hw`, one per floor with `data-fl`): shows "2층 Wi-Fi · Copen_Blue" with a password copy button once a floor is picked. Hidden before a floor is picked. If a floor's Wi-Fi changes, update it here **and** in the Wi-Fi card.
+- The hero grows with its content and always keeps at least 120px of photo above the text.
+
 ## Floor picker (GF · 1F · 2F · 3F)
 Wi-Fi and the washer/dryer differ by unit. The welcome card asks "몇 층에 묵으세요?" once; the Wi-Fi card and the washer/dryer cards have the same GF·1F·2F·3F buttons, and all of them stay in sync. The pick is remembered on that phone (`ch-floor`, with the time it was saved in `ch-floor-t`) and can be changed anytime. After 14 days the saved pick is dropped and the page asks again, so a returning guest on another floor doesn't see the old Wi-Fi. `?floor=gf|1|2|3` opens the page on that floor (handy for per-unit links); `1F`, `2F`, `3F` work too, in any letter case. Old `?floor=b1` links and a saved `b1` pick are read as GF.
 - Before a floor is picked, floor-specific info is hidden: no Wi-Fi password or QR, and the laundry cards ask the guest to pick a floor.

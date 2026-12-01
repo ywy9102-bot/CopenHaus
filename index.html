@@ -146,11 +146,22 @@ html[lang|=zh] [lang=ko]{word-break:keep-all}
 .langmenu button[aria-checked=true] .ic{visibility:visible}
 @media (hover:hover){.langmenu button:hover{background:var(--card)}}
 .langmenu button:focus-visible{outline-offset:-2px}
-.hero{position:relative;border-radius:26px;overflow:hidden;background:var(--card);aspect-ratio:4/4;max-height:62vh;max-height:62svh;min-height:320px;max-width:100%}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:26px;overflow:hidden;background:var(--card);min-height:max(320px,min(calc(100vw - 32px),62vh));min-height:max(320px,min(calc(100vw - 32px),62svh));max-width:100%}
+@media (min-width:520px){.hero{min-height:max(320px,min(488px,62vh));min-height:max(320px,min(488px,62svh))}}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,10,0) 6%,rgba(14,20,10,.68) 32%,rgba(14,20,10,.86) 66%,rgba(14,20,10,.95))}
 .hero .t{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.35)}
-.hero .t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px 20px 56px;color:var(--on-photo)}
+.hero .t{position:relative;z-index:1;margin-top:120px;padding:18px 20px 56px;color:var(--on-photo)}
+/* 첫 화면 정보: 위치 칩 · 날씨 · 묵는 층 Wi-Fi */
+.hx{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.hx a,.hx .wx{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:var(--on-photo);font:600 13px/1.2 var(--sans);text-decoration:none;text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hx .ic{width:15px;height:15px;flex:none}
+.hx .wx[hidden]{display:none}
+.hw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--paper);color:var(--ink);text-shadow:none}
+.hw small{display:block;font:600 12px/1.3 var(--sans);color:var(--muted)}
+.hw b{display:block;font:700 16px/1.3 var(--sans);white-space:nowrap}
+@media (max-width:359px){.hero .t{padding-left:16px;padding-right:16px}.hw{padding-left:12px}.hw b{font-size:15px}.hw .chip{padding:0 10px;font-size:12px;gap:6px}html:not([lang=ja]) .hw .chip .cpy{display:none}}
+.hw .chip{flex:none;min-height:40px;font-size:13px;box-shadow:none}
 h1{margin:0 0 6px;font:700 clamp(30px,8.6vw,44px)/1.12 var(--serif);letter-spacing:-.02em;text-wrap:balance}
 html[lang=ja] h1,html[lang|=zh] h1{font-size:clamp(26px,7.8vw,44px);letter-spacing:0}
 .hero p.d{font-size:15px;line-height:1.45;max-width:34ch}
@@ -583,10 +594,15 @@ html:not([data-floor]) .floorpick{outline:2px solid var(--brick);outline-offset:
   <header class="hero">
     <picture><source type="image/avif" srcset="img/hero-480.avif 480w, img/hero-720.avif 720w, img/hero-960.avif 960w" sizes="(min-width:900px) 728px, (min-width:520px) 488px, calc(100vw - 32px)"><source type="image/webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-960.webp 960w" sizes="(min-width:900px) 728px, (min-width:520px) 488px, calc(100vw - 32px)"><img src="hero.jpg" width="960" height="1200" alt="" fetchpriority="high"></picture>
     <div class="t">
-      <p class="eb"><span class="ko">Welcome</span><span class="en" lang="ko">환영합니다 · <span lang="en">Welcome</span></span><span class="ja" lang="ko">환영합니다・<span lang="ja">ようこそ</span></span><span class="zh-hans" lang="ko">환영합니다 · <span lang="zh-Hans">欢迎</span></span><span class="zh-hant" lang="ko">환영합니다 · <span lang="zh-Hant">歡迎</span></span></p>
+      <p class="eb"><span class="ko">서울 · 필동</span><span class="en">Pildong · Seoul</span><span class="ja">ソウル・筆洞</span><span class="zh-hans">首尔 · 笔洞</span><span class="zh-hant">首爾 · 筆洞</span></p>
       <h1><span class="ko">게스트 가이드북</span><span class="en">Guest guidebook</span><span class="ja">ゲストガイドブック</span><span class="zh-hans">房客指南</span><span class="zh-hant">房客指南</span></h1>
       <p class="d ko"><span class="u">남산 자락 조용한 동네 필동,</span> <span class="u">Copen Haus에 오신 것을 환영합니다.</span></p>
       <p class="d en"><span class="u">Welcome to <span class="nw">Copen Haus</span> in Pildong,</span> <span class="u">a quiet neighborhood</span> <span class="u">at the foot of Namsan.</span></p><p class="d ja"><span class="u">南山のふもとの静かな町、</span><span class="u">筆洞（ピルドン）の</span><span class="u"><span class="nw">Copen Haus</span>へ</span><span class="u">ようこそ。</span></p><p class="d zh-hans"><span class="u">欢迎入住南山脚下、</span><span class="u">宁静笔洞里的</span><span class="u"><span class="nw">Copen Haus</span>。</span></p><p class="d zh-hant"><span class="u">歡迎入住南山腳下、</span><span class="u">寧靜筆洞裡的</span><span class="u"><span class="nw">Copen Haus</span>。</span></p>
+      <ul class="hx"><li><a href="#explore"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i1"/></svg><span class="ko">명동 도보 10분</span><span class="en">10 min walk to Myeongdong</span><span class="ja">明洞まで徒歩10分</span><span class="zh-hans">步行10分钟到明洞</span><span class="zh-hant">步行10分鐘到明洞</span></a></li><li><a href="#getting"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i1"/></svg><span class="ko">충무로역 3번 출구</span><span class="en">Chungmuro Stn Exit 3</span><span class="ja">忠武路駅3番出口</span><span class="zh-hans">忠武路站3号出口</span><span class="zh-hant">忠武路站3號出口</span></a></li><li><span class="wx" id="wx" hidden></span></li></ul>
+      <div class="hw" data-fl="gf"><div><small><span data-floor-name></span> Wi-Fi</small><b>Copen_Beige</b></div><button class="chip" type="button" data-copy="Copen_0077" data-label-ko="Wi-Fi 비밀번호 Copen_0077 복사" data-label-en="Copy Wi-Fi password Copen_0077" data-label-ja="Wi-Fiパスワード Copen_0077 をコピー" data-label-zh-hans="复制Wi-Fi密码 Copen_0077" data-label-zh-hant="複製Wi-Fi密碼 Copen_0077" aria-label="Wi-Fi 비밀번호 Copen_0077 복사" data-toast-ko="비밀번호 복사됨" data-toast-en="Password copied" data-toast-ja="パスワードをコピーしました" data-toast-zh-hans="已复制密码" data-toast-zh-hant="已複製密碼"><span class="ko">비밀번호 복사</span><span class="en">Copy password</span><span class="ja">パスワード</span><span class="zh-hans">复制密码</span><span class="zh-hant">複製密碼</span><svg class="ic cpy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i2"/></svg></button></div>
+      <div class="hw" data-fl="1"><div><small><span data-floor-name></span> Wi-Fi</small><b>Copen_Green</b></div><button class="chip" type="button" data-copy="Copen_0077" data-label-ko="Wi-Fi 비밀번호 Copen_0077 복사" data-label-en="Copy Wi-Fi password Copen_0077" data-label-ja="Wi-Fiパスワード Copen_0077 をコピー" data-label-zh-hans="复制Wi-Fi密码 Copen_0077" data-label-zh-hant="複製Wi-Fi密碼 Copen_0077" aria-label="Wi-Fi 비밀번호 Copen_0077 복사" data-toast-ko="비밀번호 복사됨" data-toast-en="Password copied" data-toast-ja="パスワードをコピーしました" data-toast-zh-hans="已复制密码" data-toast-zh-hant="已複製密碼"><span class="ko">비밀번호 복사</span><span class="en">Copy password</span><span class="ja">パスワード</span><span class="zh-hans">复制密码</span><span class="zh-hant">複製密碼</span><svg class="ic cpy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i2"/></svg></button></div>
+      <div class="hw" data-fl="2"><div><small><span data-floor-name></span> Wi-Fi</small><b>Copen_Blue</b></div><button class="chip" type="button" data-copy="Copen_0077" data-label-ko="Wi-Fi 비밀번호 Copen_0077 복사" data-label-en="Copy Wi-Fi password Copen_0077" data-label-ja="Wi-Fiパスワード Copen_0077 をコピー" data-label-zh-hans="复制Wi-Fi密码 Copen_0077" data-label-zh-hant="複製Wi-Fi密碼 Copen_0077" aria-label="Wi-Fi 비밀번호 Copen_0077 복사" data-toast-ko="비밀번호 복사됨" data-toast-en="Password copied" data-toast-ja="パスワードをコピーしました" data-toast-zh-hans="已复制密码" data-toast-zh-hant="已複製密碼"><span class="ko">비밀번호 복사</span><span class="en">Copy password</span><span class="ja">パスワード</span><span class="zh-hans">复制密码</span><span class="zh-hant">複製密碼</span><svg class="ic cpy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i2"/></svg></button></div>
+      <div class="hw" data-fl="3"><div><small><span data-floor-name></span> Wi-Fi</small><b>Copen_Pink</b></div><button class="chip" type="button" data-copy="Copen_0077" data-label-ko="Wi-Fi 비밀번호 Copen_0077 복사" data-label-en="Copy Wi-Fi password Copen_0077" data-label-ja="Wi-Fiパスワード Copen_0077 をコピー" data-label-zh-hans="复制Wi-Fi密码 Copen_0077" data-label-zh-hant="複製Wi-Fi密碼 Copen_0077" aria-label="Wi-Fi 비밀번호 Copen_0077 복사" data-toast-ko="비밀번호 복사됨" data-toast-en="Password copied" data-toast-ja="パスワードをコピーしました" data-toast-zh-hans="已复制密码" data-toast-zh-hant="已複製密碼"><span class="ko">비밀번호 복사</span><span class="en">Copy password</span><span class="ja">パスワード</span><span class="zh-hans">复制密码</span><span class="zh-hant">複製密碼</span><svg class="ic cpy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i2"/></svg></button></div>
     </div>
   </header>
 
@@ -1760,11 +1776,11 @@ html:not([data-floor]) .floorpick{outline:2px solid var(--brick);outline-offset:
       </div>
       <p class="small mt10">ID: free01270 · <span class="ko">앱이 안 열리면 Safari나 Chrome에서 이 페이지를 열어 주세요</span><span class="en">If an app doesn’t open, open this page in Safari or Chrome</span><span class="ja">アプリが開かないときは、このページをSafariかChromeで開いてください</span><span class="zh-hans">如果应用打不开，请用Safari或Chrome打开本页面</span><span class="zh-hant">如果App打不開，請用Safari或Chrome開啟本頁面</span></p>
     </div>
-    <p class="foot ko">즐거운 여행 하세요! · 2026년 11월 기준</p>
+    <p class="foot ko">즐거운 여행 되세요! · 2026년 11월 기준</p>
     <p class="foot en">Enjoy your trip! · Information as of November 2026</p><p class="foot ja">よい旅を！ 2026年11月時点の情報です</p><p class="foot zh-hans">祝您旅途愉快！· 信息截至2026年11月</p><p class="foot zh-hant">祝您旅途愉快！· 資訊截至2026年11月</p>
     <p class="foot ko mt6">출처: 서울시 문화분야 누리집(남산골한옥마을·남산국악당), <span class="nw">내 손안에 서울</span>(남산서울타워·순환버스), 공항리무진 6015 노선 정보, 서울 중구청 쓰레기 배출안내, 미쉐린 가이드</p>
     <p class="foot en mt6">Sources: Seoul Metropolitan Government culture site (Namsangol Hanok Village, Namsan Gugakdang), Seoul city news (N Seoul Tower, Namsan circular bus), airport limousine 6015 route info, Jung-gu Office waste guide, Michelin Guide</p><p class="foot ja mt6">出典：ソウル市 文化分野ウェブサイト（南山コル韓屋村・南山国楽堂）、ソウル市ニュース「<span lang="ko">내 손안에 서울</span>」（Nソウルタワー・南山循環バス）、空港リムジン6015路線情報、ソウル中区庁 ゴミ出し案内、ミシュランガイド</p><p class="foot zh-hans mt6">信息来源：首尔市文化领域网站（南山谷韩屋村·南山国乐堂）、首尔市新闻“<span lang="ko">내 손안에 서울</span>”（N首尔塔·南山循环巴士）、机场大巴6015路线信息、首尔中区厅垃圾投放指南、米其林指南</p><p class="foot zh-hant mt6">資訊來源：首爾市文化領域網站（南山谷韓屋村·南山國樂堂）、首爾市新聞「<span lang="ko">내 손안에 서울</span>」（N首爾塔·南山循環巴士）、機場巴士6015路線資訊、首爾中區廳垃圾投放指南、米其林指南</p>
-    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-11-30">2026.11.30</time></p>
+    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-12-01">2026.12.01</time></p>
   </section>
 </main>
 <dialog id="zoom" aria-label="그림 크게 보기" data-label-ko="그림 크게 보기" data-label-en="Diagram, full size" data-label-ja="図を大きく表示" data-label-zh-hans="放大查看图片" data-label-zh-hant="放大查看圖片"><form method="dialog"><button type="submit"><span class="ko">닫기</span><span class="en">Close</span><span class="ja">閉じる</span><span class="zh-hans">关闭</span><span class="zh-hant">關閉</span></button></form></dialog>
@@ -1954,6 +1970,33 @@ html:not([data-floor]) .floorpick{outline:2px solid var(--brick);outline-offset:
     if(t&&t.tagName==='DETAILS'&&t.classList.contains('dev')){e.preventDefault();history.replaceState(null,'',h);openDev(t)}});
 
 })();
+</script>
+<script>
+// 첫 화면 날씨 칩: 필동의 지금 기온과 미세먼지(Open-Meteo, 키 없음). 30분 동안 이 탭에 기억하고, 못 불러오면 칩을 숨긴 채로 둬요
+(function(){var el=document.getElementById('wx');if(!el||!window.fetch)return;
+  var LAT=37.559,LON=126.995,K='ch-wx',TTL=18e5;
+  var ICON={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cloud:'<path d="M7 18h10a4 4 0 00.6-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 18z"/>',
+    rain:'<path d="M7 15h10a4 4 0 00.6-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 15z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
+    snow:'<path d="M7 15h10a4 4 0 00.6-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 15z"/><path d="M8 19h.01M12 19h.01M16 19h.01M10 22h.01M14 22h.01"/>'};
+  var CITY={ko:'서울','en':'Seoul',ja:'ソウル','zh-hans':'首尔','zh-hant':'首爾'};
+  var AIR={ko:'미세먼지',en:'Air',ja:'空気','zh-hans':'空气','zh-hant':'空氣'};
+  var G={ko:['좋음','보통','나쁨','매우 나쁨'],en:['good','moderate','poor','very poor'],ja:['良い','普通','悪い','とても悪い'],'zh-hans':['良好','一般','较差','很差'],'zh-hant':['良好','普通','不良','非常不良']};
+  function kind(c){return c<=1?'sun':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain'}
+  // 한국 환경부 기준: PM10 30/80/150, PM2.5 15/35/75 중 더 나쁜 쪽
+  function grade(p10,p25){function g(v,a){return v==null?-1:v<=a[0]?0:v<=a[1]?1:v<=a[2]?2:3}return Math.max(g(p10,[30,80,150]),g(p25,[15,35,75]))}
+  function paint(d){var t=Math.round(d.t),gr=d.g,h='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[kind(d.c)]+'</svg>';
+    Object.keys(CITY).forEach(function(l){h+='<span class="'+l+'">'+CITY[l]+' '+t+'°'+(gr>=0?' · '+AIR[l]+' '+G[l][gr]:'')+'</span>'});
+    el.innerHTML=h;el.hidden=false}
+  try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.at<TTL){paint(c);return}}catch(e){}
+  function get(u){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},6000);
+    return fetch(u,ac?{signal:ac.signal}:{}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()})}
+  var q='latitude='+LAT+'&longitude='+LON+'&timezone=Asia%2FSeoul';
+  Promise.all([get('https://api.open-meteo.com/v1/forecast?'+q+'&current=temperature_2m,weather_code'),
+    get('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=pm10,pm2_5').catch(function(){return null})])
+  .then(function(r){var w=r[0]&&r[0].current;if(!w||typeof w.temperature_2m!=='number')return;var a=r[1]&&r[1].current||{};
+    var d={t:w.temperature_2m,c:w.weather_code|0,g:grade(a.pm10,a.pm2_5),at:Date.now()};paint(d);try{sessionStorage.setItem(K,JSON.stringify(d))}catch(e){}})
+  .catch(function(){})})();
 </script>
 </body>
 </html>
