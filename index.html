@@ -502,7 +502,7 @@ details.howto[open] summary{width:fit-content;max-width:calc(100% - var(--side-w
 .tabs ul::after{content:"";flex:none;width:40px}
 .tabs.end ul{-webkit-mask-image:none;mask-image:none}
 @media (max-width:359px){.slots{grid-template-columns:1fr}.howto li{grid-template-columns:1fr}}
-#top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:10;width:44px;height:44px;border:0;border-radius:50%;background:var(--green);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(14,20,10,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+#top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:10;width:44px;height:44px;border:0;border-radius:50%;background:var(--green);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(14,20,10,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,bottom .32s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 #top.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #top svg{width:20px;height:20px}
 #toast{z-index:20;position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(92vw,360px);text-align:center;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -1994,10 +1994,8 @@ html:has(.msheet[open]){overflow:hidden}
   tabs.querySelectorAll('.tabs-arr').forEach(function(b){b.addEventListener('click',function(){var d=tul.clientWidth*.7*(b.classList.contains('prev')?-1:1);tul.scrollBy({left:d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
   var cur=null;function mark(id){if(id===cur)return;cur=id;setTimeout(tend,0);links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');if(on){var ul=a.closest('ul');var ar=a.getBoundingClientRect(),ur=ul.getBoundingClientRect();ul.scrollTo({left:ul.scrollLeft+ar.left-ur.left-(ul.clientWidth-ar.width)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}})}
   function onScroll(){tabs.classList.toggle('stuck',tabs.getBoundingClientRect().top<=0);var y=innerHeight*.3,id=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<y)id=s.id});mark(id);
-    var tb=document.getElementById('top'),dy=scrollY-lastY;   // 맨 위로 버튼: 위로 올릴 때만 보이고, 내려 읽는 동안·멈춘 뒤 2초가 지나면 숨겨서 내용을 가리지 않아요
-    if(scrollY<=innerHeight*.8)tb.classList.remove('on');else if(dy<-6){tb.classList.add('on');clearTimeout(tb._h);tb._h=setTimeout(function(){if(document.activeElement!==tb)tb.classList.remove('on')},2200)}else if(dy>6&&document.activeElement!==tb)tb.classList.remove('on');
-    if(Math.abs(dy)>6)lastY=scrollY}
-  var lastY=scrollY;
+    // 맨 위로 버튼: 첫 화면을 지나면 위로 올리든 아래로 내리든 늘 보여요(휴대폰에선 하단 메뉴바 위에 떠요)
+    document.getElementById('top').classList.toggle('on',scrollY>innerHeight*.8)}
   // 넓은 화면에서 메뉴가 여러 줄이 되면, 메뉴로 이동했을 때 제목이 가리지 않게 그 높이만큼 띄워요
   function tabsH(){root.style.setProperty('--tabs-h',(tabs.offsetHeight+12)+'px')}tabsH();if(window.ResizeObserver)new ResizeObserver(tabsH).observe(tabs);else addEventListener('resize',tabsH);
   var tk=0;addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(function(){tk=0;onScroll()})},{passive:true});onScroll();
