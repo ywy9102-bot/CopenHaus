@@ -1855,7 +1855,7 @@ html:has(.msheet[open]){overflow:hidden}
     <p class="foot en">Enjoy your trip! · Information as of November 2026</p><p class="foot ja">よい旅を！ 2026年11月時点の情報です</p><p class="foot zh-hans">祝您旅途愉快！· 信息截至2026年11月</p><p class="foot zh-hant">祝您旅途愉快！· 資訊截至2026年11月</p>
     <p class="foot ko mt6">출처: 서울시 문화분야 누리집(남산골한옥마을·남산국악당), <span class="nw">내 손안에 서울</span>(남산서울타워·순환버스), 공항리무진 6015 노선 정보, 서울 중구청 쓰레기 배출안내, 미쉐린 가이드</p>
     <p class="foot en mt6">Sources: Seoul Metropolitan Government culture site (Namsangol Hanok Village, Namsan Gugakdang), Seoul city news (N Seoul Tower, Namsan circular bus), airport limousine 6015 route info, Jung-gu Office waste guide, Michelin Guide</p><p class="foot ja mt6">出典：ソウル市 文化分野ウェブサイト（南山コル韓屋村・南山国楽堂）、ソウル市ニュース「<span lang="ko">내 손안에 서울</span>」（Nソウルタワー・南山循環バス）、空港リムジン6015路線情報、ソウル中区庁 ゴミ出し案内、ミシュランガイド</p><p class="foot zh-hans mt6">信息来源：首尔市文化领域网站（南山谷韩屋村·南山国乐堂）、首尔市新闻“<span lang="ko">내 손안에 서울</span>”（N首尔塔·南山循环巴士）、机场大巴6015路线信息、首尔中区厅垃圾投放指南、米其林指南</p><p class="foot zh-hant mt6">資訊來源：首爾市文化領域網站（南山谷韓屋村·南山國樂堂）、首爾市新聞「<span lang="ko">내 손안에 서울</span>」（N首爾塔·南山循環巴士）、機場巴士6015路線資訊、首爾中區廳垃圾投放指南、米其林指南</p>
-    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-12-01">2026.12.01</time></p>
+    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-12-02">2026.12.02</time></p>
   </section>
 </main>
 <dialog id="zoom" aria-label="그림 크게 보기" data-label-ko="그림 크게 보기" data-label-en="Diagram, full size" data-label-ja="図を大きく表示" data-label-zh-hans="放大查看图片" data-label-zh-hant="放大查看圖片"><form method="dialog"><button type="submit"><span class="ko">닫기</span><span class="en">Close</span><span class="ja">閉じる</span><span class="zh-hans">关闭</span><span class="zh-hant">關閉</span></button></form></dialog>
@@ -2088,7 +2088,7 @@ html:has(.msheet[open]){overflow:hidden}
 })();
 </script>
 <script>
-// 첫 화면 날씨 칩: 필동의 지금 기온과 미세먼지(Open-Meteo, 키 없음). 30분 동안 이 탭에 기억하고, 못 불러오면 칩을 숨긴 채로 둬요
+// 첫 화면 날씨 칩: 필동의 지금 기온(Open-Meteo, 키 없음). 30분 동안 이 탭에 기억하고, 못 불러오면 칩을 숨긴 채로 둬요
 (function(){var el=document.getElementById('wx');if(!el||!window.fetch)return;
   var LAT=37.559,LON=126.995,K='ch-wx',TTL=18e5;
   var ICON={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -2096,22 +2096,17 @@ html:has(.msheet[open]){overflow:hidden}
     rain:'<path d="M7 15h10a4 4 0 00.6-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 15z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
     snow:'<path d="M7 15h10a4 4 0 00.6-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 15z"/><path d="M8 19h.01M12 19h.01M16 19h.01M10 22h.01M14 22h.01"/>'};
   var CITY={ko:'서울','en':'Seoul',ja:'ソウル','zh-hans':'首尔','zh-hant':'首爾'};
-  var AIR={ko:'미세먼지',en:'Air',ja:'空気','zh-hans':'空气','zh-hant':'空氣'};
-  var G={ko:['좋음','보통','나쁨','매우 나쁨'],en:['good','moderate','poor','very poor'],ja:['良い','普通','悪い','とても悪い'],'zh-hans':['良好','一般','较差','很差'],'zh-hant':['良好','普通','不良','非常不良']};
   function kind(c){return c<=1?'sun':c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain'}
-  // 한국 환경부 기준: PM10 30/80/150, PM2.5 15/35/75 중 더 나쁜 쪽
-  function grade(p10,p25){function g(v,a){return v==null?-1:v<=a[0]?0:v<=a[1]?1:v<=a[2]?2:3}return Math.max(g(p10,[30,80,150]),g(p25,[15,35,75]))}
-  function paint(d){var t=Math.round(d.t),gr=d.g,h='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[kind(d.c)]+'</svg>';
-    Object.keys(CITY).forEach(function(l){h+='<span class="'+l+'">'+CITY[l]+' '+t+'°'+(gr>=0?' · '+AIR[l]+' '+G[l][gr]:'')+'</span>'});
+  function paint(d){var t=Math.round(d.t),h='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[kind(d.c)]+'</svg>';
+    Object.keys(CITY).forEach(function(l){h+='<span class="'+l+'">'+CITY[l]+' '+t+'°</span>'});
     el.innerHTML=h;el.hidden=false}
   try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.at<TTL){paint(c);return}}catch(e){}
   function get(u){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},6000);
     return fetch(u,ac?{signal:ac.signal}:{}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()})}
   var q='latitude='+LAT+'&longitude='+LON+'&timezone=Asia%2FSeoul';
-  Promise.all([get('https://api.open-meteo.com/v1/forecast?'+q+'&current=temperature_2m,weather_code'),
-    get('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=pm10,pm2_5').catch(function(){return null})])
-  .then(function(r){var w=r[0]&&r[0].current;if(!w||typeof w.temperature_2m!=='number')return;var a=r[1]&&r[1].current||{};
-    var d={t:w.temperature_2m,c:w.weather_code|0,g:grade(a.pm10,a.pm2_5),at:Date.now()};paint(d);try{sessionStorage.setItem(K,JSON.stringify(d))}catch(e){}})
+  get('https://api.open-meteo.com/v1/forecast?'+q+'&current=temperature_2m,weather_code')
+  .then(function(r){var w=r&&r.current;if(!w||typeof w.temperature_2m!=='number')return;
+    var d={t:w.temperature_2m,c:w.weather_code|0,at:Date.now()};paint(d);try{sessionStorage.setItem(K,JSON.stringify(d))}catch(e){}})
   .catch(function(){})})();
 </script>
 </body>
