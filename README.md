@@ -25,7 +25,7 @@ Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#micr
 The hero photo carries the most-used info, so guests don't have to scroll:
 - Small line above the title: "서울 · 필동 / Pildong · Seoul" (was "Welcome", which repeated the welcome card).
 - Two location chips: "명동 도보 10분" (jumps to `#explore`) and "충무로역 3번 출구" (jumps to `#getting`).
-- Weather chip (`#wx`): Seoul temperature + fine-dust grade from Open-Meteo (free, no key; `api.open-meteo.com` and `air-quality-api.open-meteo.com`). Grade uses the Korean standard (PM10 30/80/150, PM2.5 15/35/75, the worse of the two). Cached 30 minutes per tab (`sessionStorage` `ch-wx`). If either call fails or takes over 6 seconds, the chip stays hidden (no air grade if only the air-quality call fails).
+- Weather chip (`#wx`): Seoul temperature from Open-Meteo (free, no key; `api.open-meteo.com`). Cached 30 minutes per tab (`sessionStorage` `ch-wx`). If the call fails or takes over 6 seconds, the chip stays hidden.
 - Wi-Fi line (`.hw`, one per floor with `data-fl`): shows "2층 Wi-Fi · Copen_Blue" with a password copy button once a floor is picked. Hidden before a floor is picked. If a floor's Wi-Fi changes, update it here **and** in the Wi-Fi card.
 - The hero grows with its content and always keeps at least 120px of photo above the text.
 
