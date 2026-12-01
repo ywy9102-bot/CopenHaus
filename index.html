@@ -156,6 +156,9 @@ html[lang|=zh] [lang=ko]{word-break:keep-all}
 .hx{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
 .hx a,.hx .wx{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:var(--on-photo);font:600 13px/1.2 var(--sans);text-decoration:none;text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hx .ic{width:15px;height:15px;flex:none}
+/* 칩은 보이는 크기(32px) 그대로, 누르는 영역만 위아래로 넓혀 44px */
+.hx a{position:relative}
+.hx a::after{content:"";position:absolute;inset:-8px -3px -6px}
 .hx .wx[hidden]{display:none}
 .hw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--paper);color:var(--ink);text-shadow:none}
 .hw small{display:block;font:600 12px/1.3 var(--sans);color:var(--muted)}
@@ -552,8 +555,8 @@ html:not([data-floor]) .floorpick{outline:2px solid var(--brick);outline-offset:
 .qgrid a.key .qi{background:var(--green);color:var(--bg)}
 .qgrid a:active,.bbar a:active,.bbar button:active,.ms-l a:active{transform:scale(.97)}
 @media (hover:hover){.qgrid a:hover{border-color:var(--ctl)}.ms-l a:hover{border-color:var(--ctl)}}
-@media (max-width:419px){.qgrid a{font-size:12.5px;letter-spacing:-.01em;padding-inline:2px}}
-@media (max-width:359px){.qgrid{gap:6px}.qgrid a{font-size:12px;padding:10px 1px 9px}.qi{width:36px;height:36px}}
+@media (max-width:419px){.qgrid a{letter-spacing:-.01em;padding-inline:2px}}
+@media (max-width:359px){.qgrid{gap:6px}.qgrid a{padding:10px 1px 9px}.qi{width:36px;height:36px}}
 @media (min-width:600px){.qgrid a{font-size:14px}}
 /* 하단 고정 메뉴바: 휴대폰에서 스크롤을 내려도 핵심 메뉴가 늘 엄지 아래에 */
 .bbar{display:none}
@@ -566,9 +569,10 @@ html.bb-on .bbar{transform:none;visibility:visible;transition-delay:0s}
 .bbar a[aria-current] .ic{stroke-width:2.5}
 html.bb-on body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 html.bb-on #top{bottom:calc(78px + env(safe-area-inset-bottom))}
-html.bb-on #toast:not(.up){bottom:calc(84px + env(safe-area-inset-bottom))}
+/* 하단바가 보일 때 알림은 맨 위로 버튼(아래 78~122px) 위에 띄워 버튼을 가리지 않아요 */
+html.bb-on #toast:not(.up){bottom:calc(132px + env(safe-area-inset-bottom))}
 }
-@media (max-width:339px){.bbar a,.bbar button{font-size:10.5px}}
+@media (max-width:339px){.bbar a,.bbar button{font-size:11px}}
 /* 전체 메뉴 시트 */
 .msheet{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:min(86vh,720px);margin:0 auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -10px 40px rgba(14,20,10,.25)}
 .msheet[open]{animation:ms-up .34s cubic-bezier(.2,.8,.2,1)}
