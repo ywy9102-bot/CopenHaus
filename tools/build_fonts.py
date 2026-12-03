@@ -83,7 +83,8 @@ class LangText(HTMLParser):
             self.text[m.group(1) if m else (lang or self.cur())].update(v)
         anc = {c for _, _, _, cs in self.cls_stack for c in cs}
         serif = (tag in ('h1', 'h2') or 'sh' in cl or 'clock' in cl
-                 or (tag == 'p' and 'w' in cl and 'host' in anc) or (tag == 'b' and 'call' in anc))
+                 or (tag == 'p' and 'w' in cl and 'host' in anc) or (tag == 'b' and 'call' in anc)
+                 or 'qm-l' in anc)  # 빠른 메시지 버튼 글자는 시트 제목(h2, 명조)에도 쓰여요
         if tag not in VOID:
             self.stack.append((tag, lang, serif))
             self.cls_stack.append((tag, lang, serif, set(cl)))
