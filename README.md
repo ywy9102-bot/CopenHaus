@@ -11,12 +11,14 @@ Static site (no build step). Open `index.html` in a browser to preview.
 The language button on either page updates `?lang=` in the address, so a shared link or a reload keeps the language.
 The guidebook's language button (globe icon, top right and in the sticky menu bar) opens a list: 한국어 / English / 日本語 / 简体中文 / 繁體中文. Simplified Chinese uses mainland wording, Traditional Chinese uses Taiwan wording. `?lang=zh-hans` / `zh-hant` / `zh-HK` also work; the address always shows `zh-CN` or `zh-TW`.
 
-Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#microwave`, `#induction`, `#tv`, `#power` (220V / plug type), `#amenities` (what’s in the house), `#trouble` (if something’s not working). Safety info (fire extinguisher, carbon monoxide alarm, breaker, first aid) is under emergency numbers at `#safety`. Frequently asked questions (11 short answers that jump to the right spot) are at `#faq`, right above the menu.
+Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#microwave`, `#induction`, `#tv`, `#power` (220V / plug type), `#amenities` (what’s in the house), `#trouble` (if something’s not working). Emergency calls 112 · 119 · 1330 are also on the host contact card (`#host`) and at the bottom of the quick-message sheet, so they are one tap away when contacting the host. Safety info (fire extinguisher, carbon monoxide alarm, breaker, first aid) is under emergency numbers at `#safety`. Frequently asked questions (11 short answers that jump to the right spot) are at `#faq`, right above the menu.
 
 ## First-time guest features
-- "처음 오셨다면 이 순서로" steps (`#first`, top of Check-in & check-out): door, Wi-Fi, heating, trash & rules, and the check-out checklist. The welcome card has a "도착하셨나요?" shortcut that jumps there.
-- "지금 필동은" card (`#now`), right under the welcome card: Seoul time plus what matters right now (quiet hours, trash days, check-out/check-in, Monday/Sunday closures).
+- "처음 오셨다면 이 순서로" steps (`#first`, top of Check-in & check-out): door, Wi-Fi, heating, trash & rules, and the check-out checklist. (The old "도착하셨나요?" shortcut in the welcome card was replaced by the stage picker below.)
+- Stage picker (`#stage`, top of the welcome card, right under the hero photo, 2026.12.07): "지금 어떤 때인가요?" with 도착했어요 / 머무는 중 / 떠나는 날. The guest picks one and a short list of what they need first appears: arrived = get in (door first), Wi-Fi, heating, trash & rules; staying = using the house, places to eat, explore, if something's not working; leaving = check-out checklist, trash, message the host. Tapping the picked button again clears it. The pick is saved on that phone (`ch-stage`) only for the same Seoul date (`ch-stage-d`), so the next day it asks again. Markup: `data-st="arrive|stay|leave"` shows only for that stage, `data-st="0"` only before a pick.
+- "지금 필동은" card (`#now`), right under the welcome card: Seoul time plus what matters right now (quiet hours, trash days, check-in, Monday/Sunday closures; the check-out reminder shows only when the guest picked "떠나는 날", not to everyone in the morning).
 - The top-left "보는 법 / Tips" button opens short tips on using the guide.
+- Top buttons (보는 법 · 전화 · 메시지 · 언어) always show a short label under the icon, on every screen width and language (2026.12.07). No more icon-only buttons on small phones.
 - Tapping a diagram opens it full screen; on phones it opens at screen height so you can slide it sideways (wide maps start centered).
 - Appliance grid at the top of the house manual; app download buttons open the App Store on iPhone and Google Play on Android.
 - KakaoTalk/LINE in-app browsers get an "Open in browser" button.
@@ -26,7 +28,7 @@ The hero photo carries the most-used info, so guests don't have to scroll:
 - Small line above the title: "서울 · 필동 / Pildong · Seoul" (was "Welcome", which repeated the welcome card).
 - Two location chips: "명동 도보 10분" (jumps to `#explore`) and "충무로역 3번 출구" (jumps to `#getting`).
 - Weather chip (`#wx`): Seoul temperature from Open-Meteo (free, no key; `api.open-meteo.com`). Cached 30 minutes per tab (`sessionStorage` `ch-wx`). If the call fails or takes over 6 seconds, the chip stays hidden.
-- Wi-Fi line (`.hw`, one per floor with `data-fl`): shows "2층 Wi-Fi · Copen_Blue" with a password copy button once a floor is picked. Hidden before a floor is picked. If a floor's Wi-Fi changes, update it here **and** in the Wi-Fi card.
+- Wi-Fi card (`.hw`, one per floor with `data-fl`): shows "2층 Wi-Fi · Copen_Blue" with a password copy button once a floor is picked. Before a floor is picked (`.hw0`, `data-fl="0"`) it shows the shared password `Copen_0077` with a copy button right away, plus GF·1F·2F·3F buttons in the same card ("Wi-Fi 이름은 층마다 달라요"); picking one swaps in that floor's network name. If a floor's Wi-Fi changes, update it here **and** in the Wi-Fi card.
 - The hero grows with its content and always keeps at least 120px of photo above the text.
 
 ## Floor picker (GF · 1F · 2F · 3F)
