@@ -18,6 +18,7 @@ Appliance guides can be linked directly: `#heating`, `#washer`, `#dryer`, `#micr
 - Stage picker (`#stage`, top of the welcome card, right under the hero photo, 2026.12.07): "지금 어떤 때인가요?" with 도착했어요 / 머무는 중 / 떠나는 날. The guest picks one and a short list of what they need first appears: arrived = get in (door first), Wi-Fi, heating, trash & rules; staying = using the house, places to eat, explore, if something's not working; leaving = check-out checklist, trash, message the host. Tapping the picked button again clears it. The pick is saved on that phone (`ch-stage`) only for the same Seoul date (`ch-stage-d`), so the next day it asks again. Markup: `data-st="arrive|stay|leave"` shows only for that stage, `data-st="0"` only before a pick.
 - "지금 필동은" card (`#now`), right under the welcome card: Seoul time plus what matters right now (quiet hours, trash days, check-in, Monday/Sunday closures; the check-out reminder shows only when the guest picked "떠나는 날", not to everyone in the morning).
 - The top-left "보는 법 / Tips" button opens short tips on using the guide.
+- Top buttons (보는 법 · 전화 · 메시지 · 언어) always show a short label under the icon, on every screen width and language (2026.12.07). No more icon-only buttons on small phones.
 - Tapping a diagram opens it full screen; on phones it opens at screen height so you can slide it sideways (wide maps start centered).
 - Appliance grid at the top of the house manual; app download buttons open the App Store on iPhone and Google Play on Android.
 - KakaoTalk/LINE in-app browsers get an "Open in browser" button.
