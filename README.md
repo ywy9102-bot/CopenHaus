@@ -38,6 +38,10 @@ Wi-Fi and the washer/dryer differ by unit. The welcome card asks "몇 층에 묵
 - Wi-Fi (password `Copen_0077` on every floor; the copy button copies only the password): GF `Copen_Beige` (`qr-gf.png`), 1F `Copen_Green` (`qr.png`), 2F `Copen_Blue` (`qr-2f.png`), 3F `Copen_Pink` (`qr-3f.png`).
 - Washer/dryer: only 1F (Samsung) has a guide. GF, 2F and 3F show "guide coming soon" + contact the host. To add a floor's guide, copy the `data-fl="1"` block next to it, set its `data-fl`, and drop that floor from the `data-fl="gf 2 3"` placeholder.
 
+## Floor names & approximate prices (2026.12.08)
+- Under every GF·1F·2F·3F picker (hero Wi-Fi card and `#floor`) one line explains the floor names in all 5 languages: the street-level entrance is 1F, GF is one floor below (`.fl-gf`). It doesn't describe the way down to GF, because that isn't confirmed yet.
+- Pick-up and tour prices (and the airport bus fare) show a rough amount in the guest's currency under the won price: English `≈ US$`, Japanese `約◯円`, Simplified `约◯元`, Traditional `約NT$◯` (`small.fx`; hidden in Korean), with a note under each table. Rates are fixed (2026-12-08: US$1 ≈ ₩1,314, ¥100 ≈ ₩819, 1元 ≈ ₩197, NT$1 ≈ ₩40). When a price or the rate changes, update the `.fx` amounts and the notes together.
+
 ## Read-only text (copy protection)
 The guidebook blocks easy copying: text can't be selected, and the right-click / long-press menu, copy & cut, and dragging or saving images are turned off (a small `<style>` + `<script>` at the top of `index.html`). Exceptions that keep working: every `data-copy` button (Wi-Fi password, address, Kakao/LINE/WhatsApp IDs), the "couldn't copy" fallback text in `#toast`, phone and map links, and checkboxes/inputs. Screen readers and keyboard Tab are unaffected. This only stops casual copying: developer tools, view-source, screenshots and reader mode still work.
 
