@@ -86,6 +86,18 @@ The guidebook is built so a new language is mostly translation work (Chinese was
 - Colors that were typed directly in the CSS are now tokens on `:root`: `--on-photo`, `--on-photo-eb`, `--fig-bg`, `--fig-btn`, `--warn-ink`, `--dot-ok`, `--dot-no` (dark mode values sit in the dark `:root` block).
 - Very narrow screens (under 300px, e.g. a phone zoomed in a lot): long no-wrap phrases may wrap, buttons get smaller side padding, and the pick-up price table scrolls sideways inside itself, so the page never scrolls sideways.
 
+## Visit stats (GoatCounter, 2026.12.08)
+The guidebook (`index.html` only, not the brochure) counts visits with [GoatCounter](https://www.goatcounter.com): no cookies, no personal data, nothing shown on the page. Only the host sees the numbers by signing in at `https://copenhaus.goatcounter.com` (the site code is the `CODE` line at the bottom of `index.html`).
+The counter script loads after the page has finished loading, so it doesn't slow the page; where it is blocked, nothing happens.
+Each record is named `language/kind/name`, with a Korean title in the dashboard:
+- page view: `/ko`, `/en`, `/ja`, `/zh-hans`, `/zh-hant`
+- `section/<id>`: a section that stayed in the middle of the screen for 1.5 s
+- `menu/<id>`, `tab/<id>`, `jump/<id>`: moving to a section from the full menu, the top tabs, or another shortcut button
+- `open/<id>`: an appliance or FAQ item opened (washer, heating …); `dialog/<id>`: a sheet opened (menu, quick message, phrase card)
+- `copy/wifi|address`, `call/host|112|119…`, `msg/whatsapp|line|kakao`, `map/naver|google/<place>`, `stage/arrive|stay|leave`, `floor/<floor>`, `lang/<from>-to-<to>`
+Each record counts once per visit. In the dashboard search, `tab/eat` shows all languages together and `ja/` shows one language.
+To stop counting your own phone, open the guidebook once with `#toggle-goatcounter` at the end of the address. Visits from `localhost` are never counted.
+
 ## Last-updated date
 The guidebook footer shows `최종 업데이트 / Last updated YYYY.MM.DD` (`<p id="updated">`, near the end of `index.html`).
 Update the `<time datetime>` and its text with **every** change to the guidebook, however small.

@@ -1926,7 +1926,7 @@ html[data-lang=ko] .say{display:none}
     <p class="foot en">Enjoy your trip! · Information as of November 2026</p><p class="foot ja">よい旅を！ 2026年11月時点の情報です</p><p class="foot zh-hans">祝您旅途愉快！· 信息截至2026年11月</p><p class="foot zh-hant">祝您旅途愉快！· 資訊截至2026年11月</p>
     <p class="foot ko mt6">출처: 서울시 문화분야 누리집(남산골한옥마을·남산국악당), <span class="nw">내 손안에 서울</span>(남산서울타워·순환버스), 공항리무진 6015 노선 정보, 서울 중구청 쓰레기 배출안내, 미쉐린 가이드</p>
     <p class="foot en mt6">Sources: Seoul Metropolitan Government culture site (Namsangol Hanok Village, Namsan Gugakdang), Seoul city news (N Seoul Tower, Namsan circular bus), airport limousine 6015 route info, Jung-gu Office waste guide, Michelin Guide</p><p class="foot ja mt6">出典：ソウル市 文化分野ウェブサイト（南山コル韓屋村・南山国楽堂）、ソウル市ニュース「<span lang="ko">내 손안에 서울</span>」（Nソウルタワー・南山循環バス）、空港リムジン6015路線情報、ソウル中区庁 ゴミ出し案内、ミシュランガイド</p><p class="foot zh-hans mt6">信息来源：首尔市文化领域网站（南山谷韩屋村·南山国乐堂）、首尔市新闻“<span lang="ko">내 손안에 서울</span>”（N首尔塔·南山循环巴士）、机场大巴6015路线信息、首尔中区厅垃圾投放指南、米其林指南</p><p class="foot zh-hant mt6">資訊來源：首爾市文化領域網站（南山谷韓屋村·南山國樂堂）、首爾市新聞「<span lang="ko">내 손안에 서울</span>」（N首爾塔·南山循環巴士）、機場巴士6015路線資訊、首爾中區廳垃圾投放指南、米其林指南</p>
-    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-12-07">2026.12.07</time></p>
+    <p class="foot mt10" id="updated"><span class="ko">최종 업데이트</span><span class="en">Last updated</span><span class="ja">最終更新</span><span class="zh-hans">最后更新</span><span class="zh-hant">最後更新</span> <time datetime="2026-12-08">2026.12.08</time></p>
   </section>
 </main>
 <dialog id="zoom" aria-label="그림 크게 보기" data-label-ko="그림 크게 보기" data-label-en="Diagram, full size" data-label-ja="図を大きく表示" data-label-zh-hans="放大查看图片" data-label-zh-hant="放大查看圖片"><form method="dialog"><button type="submit"><span class="ko">닫기</span><span class="en">Close</span><span class="ja">閉じる</span><span class="zh-hans">关闭</span><span class="zh-hant">關閉</span></button></form></dialog>
@@ -2227,6 +2227,56 @@ html[data-lang=ko] .say{display:none}
   .then(function(r){var w=r&&r.current;if(!w||typeof w.temperature_2m!=='number')return;
     var d={t:w.temperature_2m,c:w.weather_code|0,at:Date.now()};paint(d);try{sessionStorage.setItem(K,JSON.stringify(d))}catch(e){}})
   .catch(function(){})})();
+</script>
+<script>
+/* 방문 통계(GoatCounter): 쿠키·개인정보 없이 숫자만 셉니다. 화면에는 아무것도 표시되지 않고, 결과는 호스트만 https://copenhaus.goatcounter.com 에 로그인해서 봐요.
+   기록 이름은 "언어/종류/이름" (예: en/section/eat, ja/open/washer). 대시보드 검색창에 section/eat를 넣으면 모든 언어 합계, en/을 넣으면 영어만 보여요.
+   호스트 본인 휴대폰은 주소 끝에 #toggle-goatcounter 를 붙여 한 번 열면 이후 세지 않아요. 사이트 이름을 바꾸면 아래 CODE 한 곳만 고치면 돼요. */
+(function(){var CODE='copenhaus',root=document.documentElement,Q=[],seen={},loaded=false;
+  if(/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)||location.protocol==='file:')return;
+  var LN={ko:'한국어',en:'영어',ja:'일본어','zh-hans':'중국어 간체','zh-hant':'중국어 번체'};
+  var NM={welcome:'첫 화면',now:'지금 필동은',getting:'찾아오는 길',basics:'체크인·체크아웃',rules:'Wi-Fi·생활 안내',house:'집 사용법',eat:'맛집·카페',explore:'둘러보기',services:'공항 픽업·밴 투어',help:'정보·비상 연락처',
+    howto:'보는 법',faq:'자주 묻는 질문',heating:'난방',aircon:'에어컨',washer:'세탁기',dryer:'건조기',microwave:'전자레인지',induction:'인덕션',tv:'TV',power:'전기·콘센트',amenities:'비품',trouble:'문제 해결',
+    host:'호스트 연락처',wifi:'Wi-Fi',trash:'쓰레기 버리기',checkout:'체크아웃',safety:'안전',floor:'층 선택',main:'본문',sayd:'보여 주는 문장 카드',qmsg:'빠른 메시지 창',menu:'전체 메뉴',zoom:'그림 크게 보기',arrive:'도착했어요',stay:'머무는 중',leave:'떠나는 날'};
+  var KD={section:'본 화면',open:'펼친 항목',menu:'전체 메뉴로 이동',tab:'탭으로 이동',jump:'바로가기 버튼',dialog:'연 창',copy:'복사',call:'전화',msg:'메시지 앱',map:'지도 열기',stage:'단계 선택',floor:'층 선택',lang:'언어 바꿈',link:'외부 링크'};
+  function lang(){return root.dataset.lang||'en'}
+  function send(o){if(loaded&&window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count(o)}catch(e){}}else Q.push(o)}
+  function ev(kind,name,label){name=String(name||'?').replace(/\s+/g,' ').trim().slice(0,60);var l=lang(),p=l+'/'+kind+'/'+name;
+    if(seen[p])return;seen[p]=1;send({path:p,title:(KD[kind]||kind)+': '+(label||NM[name]||name)+' ('+(LN[l]||l)+')',event:true})}
+  // 페이지 열람: 언어별 주소(/ko, /en …)로 셉니다
+  send({path:'/'+lang(),title:'가이드북 ('+(LN[lang()]||lang())+')'});
+  // 화면(섹션): 화면 가운데에 1.5초 이상 머문 섹션만 셉니다
+  if('IntersectionObserver' in window){var tm={},io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;
+      if(e.isIntersecting){if(!tm[id])tm[id]=setTimeout(function(){ev('section',id)},1500)}else{clearTimeout(tm[id]);tm[id]=0}})},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)})}
+  // 펼친 항목(세탁기·난방 등)
+  document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&d.id)ev('open',d.id)},true);
+  // 창(메뉴·빠른 메시지·문장 카드·그림 확대)
+  if('MutationObserver' in window)document.querySelectorAll('dialog[id]').forEach(function(d){new MutationObserver(function(){if(d.open)ev('dialog',d.id)}).observe(d,{attributes:true,attributeFilter:['open']})});
+  // 언어를 바꾼 경우: 바뀐 언어로 기록
+  if('MutationObserver' in window){var was=lang();new MutationObserver(function(){var n=lang();if(n!==was){ev('lang',was+'-to-'+n,(LN[was]||was)+' → '+(LN[n]||n));was=n}}).observe(root,{attributes:true,attributeFilter:['data-lang']})}
+  function ko(el){var k=el&&el.querySelector('.ko');return ((k||el||{}).textContent||'').replace(/\s+/g,' ').trim()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+    var h=t.getAttribute('href')||'',c=t.dataset.copy;
+    if(t.dataset.stageSet)return ev('stage',t.dataset.stageSet);
+    if(t.dataset.floorSet)return ev('floor',t.dataset.floorSet,t.dataset.floorSet.toUpperCase()+'층');
+    // 페이지 안 이동: 전체 메뉴(menu) · 위쪽 탭(tab) · 그 밖의 바로가기 버튼(jump)으로 나눠 셉니다
+    if(h.charAt(0)==='#'&&h.length>1){var to=h.slice(1);return ev(t.closest('#menu')?'menu':t.closest('.tabs')?'tab':'jump',to)}
+    if(t.dataset.say)return ev('dialog','say-'+t.dataset.say,t.dataset.say==='food'?'음식 문장 카드':t.dataset.say==='pharm'?'약국 문장 카드':t.dataset.say);
+    if(/^tel:/.test(h)){var n=h.replace(/^tel:/,'').replace(/^\+82/,'0');return ev('call',/1093280969$/.test(h)?'host':n,/1093280969$/.test(h)?'호스트 Lisa':n)}
+    if(/whatsapp/.test(h))return ev('msg','whatsapp','WhatsApp');
+    if(/line\.me/.test(h))return ev('msg','line','LINE');
+    if(c==='free01270')return ev('msg','kakao','카카오톡 ID 복사');
+    if(/map\.naver|google\.[a-z.]+\/maps|maps\.google|maps\.app/.test(h)){var pl=t.closest('.place'),bb=pl&&pl.querySelector('b'),nm=bb&&bb.firstChild&&bb.firstChild.nodeType===3?bb.firstChild.nodeValue.trim():ko(bb);
+      return ev('map',(/naver/.test(h)?'naver':'google')+(nm?'/'+nm:''),(/naver/.test(h)?'네이버':'구글')+' 지도'+(nm?' · '+nm:''))}
+    if(c){var k=/^Copen_/.test(c)?'wifi':t.dataset.addr?'address':'other';return ev('copy',k,k==='wifi'?'Wi-Fi 비밀번호':k==='address'?'주소':c.slice(0,30))}
+    if(/^https?:/.test(h)){try{var u=new URL(h,location.href);if(u.host!==location.host)return ev('link',u.host,u.host)}catch(x){}}
+  },true);
+  // 통계 스크립트는 페이지가 다 뜬 뒤에 불러와서 화면 속도에 영향이 없게 해요. 막힌 나라·앱에서는 조용히 넘어가요.
+  function load(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter','https://'+CODE+'.goatcounter.com/count');s.setAttribute('data-goatcounter-settings','{"no_onload":true}');
+    s.onload=function(){loaded=true;var q=Q;Q=[];q.forEach(send)};document.body.appendChild(s)}
+  if(document.readyState==='complete')setTimeout(load,800);else addEventListener('load',function(){setTimeout(load,800)})})();
 </script>
 </body>
 </html>
