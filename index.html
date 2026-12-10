@@ -623,6 +623,13 @@ html.bb-on #top{bottom:calc(78px + env(safe-area-inset-bottom))}
 html.bb-on #toast:not(.up){bottom:calc(132px + env(safe-area-inset-bottom))}
 }
 @media (max-width:339px){.bbar a,.bbar button{font-size:11px}}
+/* 휴대폰: 위 탭줄은 숨기고 아래 메뉴바만 남겨요(두 줄이 같은 곳으로 가는 중복). 스크롤 중 언어 버튼만 오른쪽 위에 작게 떠 있어요 */
+@media (max-width:599px){
+.tabs{height:0;margin:0 -16px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;pointer-events:none}
+.tabs-scroll{display:none}
+.tabs .lang-mini{position:absolute;top:10px;right:12px;pointer-events:auto;box-shadow:var(--lift)}
+section.s{scroll-margin-top:8px}details.dev,.host,#wifi{scroll-margin-top:14px}.first-t{scroll-margin-top:20px}
+}
 /* 전체 메뉴 시트 */
 .msheet{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:min(86vh,720px);margin:0 auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -10px 40px rgba(14,20,10,.25)}
 .msheet[open]{animation:ms-up .34s cubic-bezier(.2,.8,.2,1)}
