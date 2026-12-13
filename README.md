@@ -30,6 +30,7 @@ The hero photo carries the most-used info, so guests don't have to scroll:
 - Weather chip (`#wx`): Seoul temperature from Open-Meteo (free, no key; `api.open-meteo.com`). Cached 30 minutes per tab (`sessionStorage` `ch-wx`). If the call fails or takes over 6 seconds, the chip stays hidden.
 - Wi-Fi card (`.hw`, one per floor with `data-fl`): shows "2층 Wi-Fi · Copen_Blue" with a password copy button once a floor is picked. Before a floor is picked (`.hw0`, `data-fl="0"`) it shows the shared password `Copen_0077` with a copy button right away, plus GF·1F·2F·3F buttons in the same card ("Wi-Fi 이름은 층마다 달라요"); picking one swaps in that floor's network name. If a floor's Wi-Fi changes, update it here **and** in the Wi-Fi card.
 - The hero grows with its content and always keeps at least 120px of photo above the text.
+- Welcome card, under the intro (2026.12.14): three tiles with big numbers, 체크인 15:00 · 체크아웃 11:00 · 조용한 시간 22:00 (until 8 AM). Check-in/out tiles jump to `#basics`, quiet hours to `#rules`. This replaced the old one-line check-in/out text. If a time changes, update it here **and** in `#basics`, the house rules, and the "지금 필동은" card script.
 
 ## Explore: events now & one-train subway map (2026.12.14)
 Both live in "둘러보기" (`#explore`) and are drawn from two plain lists in a small `<script>` at the end of that section (search for `CH_EVENTS` / `CH_METRO`). To update them, edit only those lists; the drawing code in the main script doesn't need changes.
