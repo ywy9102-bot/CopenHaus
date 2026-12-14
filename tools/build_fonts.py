@@ -40,6 +40,15 @@ HANGUL = [(0x1100, 0x11FF), (0x3130, 0x318F), (0xA960, 0xA97F), (0xAC00, 0xD7A3)
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
+# 한자·가나·전각 기호 등(한국어 글꼴 안에서도 따로 떼어 둬요)
+CJK = [(0x2E80, 0x312F), (0x3190, 0x33FF), (0x3400, 0x9FFF), (0xF900, 0xFAFF), (0xFE30, 0xFE4F), (0xFF00, 0xFFEF), (0x20000, 0x2FFFF)]
+
+
+def is_cjk(c):
+    o = ord(c)
+    return any(a <= o <= b for a, b in CJK)
+
+
 def is_hangul(c):
     o = ord(c)
     return any(a <= o <= b for a, b in HANGUL)
@@ -52,9 +61,9 @@ class LangText(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []          # (tag, lang or None, serif)
-        self.text = {k: set() for k in LANGS + ('shared',)}
+        self.text = {k: set() for k in LANGS + ('shared', 'script')}
         # 명조(제목) 글꼴로 보이는 글자만 따로 모아요: h1·h2, .scene .sh, .call b, .host p.w, .clock
-        self.serif = {k: set() for k in LANGS + ('shared',)}
+        self.serif = {k: set() for k in LANGS + ('shared', 'script')}
         self.cls_stack = []      # (tag, lang, serif, classes)
 
     def cur(self):
@@ -102,6 +111,11 @@ class LangText(HTMLParser):
                 break
 
     def handle_data(self, data):
+        # 스크립트 안 글자는 'script'로 따로 모아요: 어느 언어 화면에 보일지 미리 알 수 없어서(가게·역 이름 등),
+        # 아래 한국어 글꼴 나누기에서는 '어느 화면에서나 보일 수 있는 한글' 쪽에 넣어요
+        if any(t in ('script', 'style') for t, _, _ in self.stack):
+            self.text['script'].update(data)
+            return
         self.text[self.cur()].update(data)
         if self.in_serif():
             self.serif[self.cur()].update(data)
@@ -173,9 +187,33 @@ def main():
         # 명조 글꼴은 제목에만 써요: 제목에 나오는 글자만 남겨 크게 줄여요(2026.11.30~)
         is_serif = 'Serif' in name
         src_text = serif if is_serif else text
-        if lang == 'ko':
+        if lang == 'ko' and not is_serif:
+            # 한국어 본문 글꼴은 영어 화면의 본문 글꼴이기도 해요. 영어 손님이 한글·한자까지 받지 않게 넷으로 나눠요(2026.12.14~)
+            #   NotoSansKR-400.woff2      영문·숫자·기호만 (영어 화면은 거의 이것만 받아요)
+            #   NotoSansKR-400-hs.woff2   어느 언어 화면에서나 보일 수 있는 한글(주소, 가게·역 이름처럼 스크립트가 넣는 문구 포함)
+            #   NotoSansKR-400-cjk.woff2  한자·가나·전각 기호
+            #   NotoSansKR-400-ko.woff2   한국어 화면에서만 보이는 나머지 한글
+            # 글자 모양은 같은 원본에서 떼어 낸 것이라 예전과 똑같고, unicode-range로 필요한 파일만 내려받아요.
+            want = base | src_text['shared'] | src_text['ko'] | src_text['en'] | src_text['script']
+            hs = {c for k in ('en', 'ja', 'zh-hans', 'zh-hant', 'shared', 'script') for c in src_text[k] if is_hangul(c)}
+            latin = {c for c in want if not is_hangul(c) and not is_cjk(c)}
+            cjk = {c for c in want if is_cjk(c)}
+            ko_rest = {c for c in want if is_hangul(c)} - hs
+            make(path, latin, name + '.woff2')
+            make(path, hs, name + '-hs.woff2')
+            make(path, cjk, name + '-cjk.woff2')
+            make(path, ko_rest, name + '-ko.woff2')
+            hr = ','.join('U+%X-%X' % r for r in HANGUL)
+            cr = ','.join('U+%X-%X' % r for r in CJK)
+            # 나중에 선언한 쪽이 먼저 쓰여요: 작은 공통 한글 파일이 맡는 글자는 큰 파일을 내려받지 않아요
+            faces.append(face(fam, w, name + '-ko.woff2', hr))
+            if hs:
+                faces.append(face(fam, w, name + '-hs.woff2', ranges(ord(c) for c in hs)))
+            faces.append(face(fam, w, name + '-cjk.woff2', cr))
+            faces.append(face(fam, w, name + '.woff2', 'U+0-10FF,U+1200-2E7F,U+A000-A95F,U+A980-ABFF,U+D7A4-D7AF,U+E000-FE2F,U+FE50-FEFF,U+FFF0-1FFFF,U+30000-10FFFF'))
+        elif lang == 'ko':
             # 한국어 글꼴은 한국어·영어 화면의 본문 글꼴이에요
-            want = base | src_text['shared'] | src_text['ko'] | src_text['en']
+            want = base | src_text['shared'] | src_text['ko'] | src_text['en'] | src_text['script']
             hangul_everywhere = {c for k in ('en', 'ja', 'zh-hans', 'zh-hant', 'shared') for c in src_text[k] if is_hangul(c)}
             main_set = {c for c in want if not is_hangul(c)} | hangul_everywhere
             ko_only = {c for c in want if is_hangul(c)} - hangul_everywhere
@@ -189,7 +227,7 @@ def main():
             extra = ranges(ord(c) for c in hangul_everywhere)
             faces.append(face(fam, w, name + '.woff2', non_hangul + (',' + extra if extra else '')))
         else:
-            make(path, base | src_text['shared'] | src_text[lang], name + '.woff2')
+            make(path, base | src_text['shared'] | src_text['script'] | src_text[lang], name + '.woff2')
             faces.append(face(fam, w, name + '.woff2'))
     # 두 페이지의 @font-face 줄 바꾸기
     for page in PAGES:
